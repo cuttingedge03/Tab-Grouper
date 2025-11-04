@@ -1,0 +1,47 @@
+#tab-search-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: none;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 100px;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+#tab-search-box {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  padding: 16px;
+  min-width: 500px;
+  max-width: 600px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#tab-search-input {
+  flex: 1;
+  border: 2px solid #4285f4;
+  border-radius: 4px;
+  padding: 10px 12px;
+  font-size: 16px;
+  outline: none;
+}
+
+#tab-search-input:focus {
+  border-color: #1a73e8;
+}
+
+#tab-search-counter {
+  color: #666;
+  font-size: 14px;
+  white-space: nowrap;
+  min-width: 80px;
+  text-align: right;
+}

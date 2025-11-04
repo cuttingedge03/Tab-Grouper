@@ -396,8 +396,89 @@ class TabGrouper {
 
 const tabGrouper = new TabGrouper();
 
+// Tab search functionality
+class TabSearcher {
+  constructor() {
+    this.matchingTabs = [];
+    this.currentIndex = 0;
+    this.lastQuery = '';
+  }
+
+  async searchTabs(query) {
+    const tabs = await chrome.tabs.query({});
+    const lowerQuery = query.toLowerCase();
+    
+    this.matchingTabs = tabs.filter(tab => {
+      const title = (tab.title || '').toLowerCase();
+      const url = (tab.url || '').toLowerCase();
+      return title.includes(lowerQuery) || url.includes(lowerQuery);
+    });
+    
+    this.lastQuery = query;
+    this.currentIndex = 0;
+    
+    if (this.matchingTabs.length > 0) {
+      await chrome.tabs.update(this.matchingTabs[0].id, { active: true });
+      await chrome.windows.update(this.matchingTabs[0].windowId, { focused: true });
+    }
+    
+    return {
+      matchCount: this.matchingTabs.length,
+      currentIndex: this.currentIndex
+    };
+  }
+
+  async nextMatch(query) {
+    if (query !== this.lastQuery) {
+      return await this.searchTabs(query);
+    }
+    
+    if (this.matchingTabs.length === 0) {
+      return { matchCount: 0, currentIndex: 0 };
+    }
+    
+    this.currentIndex = (this.currentIndex + 1) % this.matchingTabs.length;
+    const tab = this.matchingTabs[this.currentIndex];
+    
+    await chrome.tabs.update(tab.id, { active: true });
+    await chrome.windows.update(tab.windowId, { focused: true });
+    
+    return {
+      matchCount: this.matchingTabs.length,
+      currentIndex: this.currentIndex
+    };
+  }
+}
+
+const tabSearcher = new TabSearcher();
+
+// Handle keyboard command
+chrome.commands.onCommand.addListener((command) => {
+  if (command === 'search-tabs') {
+    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+      if (tabs[0]) {
+        chrome.tabs.sendMessage(tabs[0].id, { action: 'toggleSearch' });
+      }
+    });
+  }
+});
+
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   try {
+    if (request.action === 'searchTabs') {
+      tabSearcher.searchTabs(request.query)
+        .then(result => sendResponse(result))
+        .catch(error => sendResponse({ matchCount: 0, currentIndex: 0 }));
+      return true;
+    }
+
+    if (request.action === 'nextMatch') {
+      tabSearcher.nextMatch(request.query)
+        .then(result => sendResponse(result))
+        .catch(error => sendResponse({ matchCount: 0, currentIndex: 0 }));
+      return true;
+    }
+
     if (request.action === 'addGroup') {
       tabGrouper.addGroup(request.title, request.patterns, request.color)
         .then(() => sendResponse({ success: true }))
