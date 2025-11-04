@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Tab Grouper",
+  "version": "1.0.0",
+  "description": "Auto-group tabs based on domain patterns",
+  "author": "Nadeem Ansari",
+  "permissions": [
+    "tabs",
+    "tabGroups",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Smart Tab Grouper"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

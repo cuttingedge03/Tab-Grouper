@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 350px; padding: 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; margin-bottom: 4px; font-weight: 500; }
+    input, select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+    select option { padding: 4px; }
+    #groupColor, select[id^="edit-color-"] { font-weight: bold; }
+    button { background: #4285f4; color: white; border: none; padding: 10px 16px; border-radius: 4px; cursor: pointer; width: 100%; }
+    button:hover { background: #3367d6; }
+    .group-item { padding: 8px; border: 1px solid #eee; border-radius: 4px; margin-bottom: 8px; position: relative; display: flex; flex-direction: column; }
+    .group-header { display: flex; justify-content: space-between; align-items: center; }
+    .group-title { font-weight: 500; }
+    .group-patterns { font-size: 12px; color: #666; margin-top: 4px; }
+    .color-indicator { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+    .group-actions { display: flex; align-items: center; }
+    .group-actions button { background: none; border: none; cursor: pointer; margin-left: 4px; font-size: 14px; padding: 2px; }
+    .edit-btn { color: #4285f4; }
+    .delete-btn { color: #ea4335; }
+    .edit-form { margin-top: 8px; padding-top: 8px; border-top: 1px solid #eee; }
+    .edit-form input, .edit-form select { margin-bottom: 8px; }
+    .edit-form button { padding: 4px 8px; font-size: 12px; margin-right: 4px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div style="display: flex; align-items: center; margin-bottom: 16px; width: 100%;">
+    <h3 style="margin: 0; flex: 1;">Smart Tab Grouper</h3>
+    <button id="reorganizeTabs" style="background: none; border: none; cursor: pointer; font-size: 18px; padding: 0; width: auto; flex-shrink: 0;" title="Reorganize All Tabs">🔄</button>
+  </div>
+  
+  <div class="form-group">
+    <label>Action:</label>
+    <select id="actionType">
+      <option value="new">Create New Group</option>
+      <option value="existing">Add to Existing Group</option>
+    </select>
+  </div>
+
+  <div class="form-group" id="existingGroupSelect" style="display: none;">
+    <label>Select Existing Group:</label>
+    <select id="existingGroup"></select>
+  </div>
+
+  <div class="form-group" id="newGroupTitle">
+    <label>Group Title:</label>
+    <input type="text" id="groupTitle" placeholder="e.g., Social Media">
+  </div>
+  
+  <div class="form-group">
+    <label>Domain Patterns (comma-separated):</label>
+    <input type="text" id="domainPatterns" placeholder="e.g., facebook.com, twitter.com">
+  </div>
+  
+  <div class="form-group" id="newGroupColor">
+    <label>Color:</label>
+    <select id="groupColor">
+      <!-- Colors populated dynamically -->
+    </select>
+  </div>
+  
+  <button id="addGroup">Add Patterns</button>
+  
+  <button id="toggleGroups" style="background: none; border: none; cursor: pointer; padding: 8px 0; width: 100%; text-align: left; font-size: 14px; color: #666; margin-top: 8px;">
+    Show existing groups ▼
+  </button>
+  
+  <div id="existingGroups" style="margin-top: 8px;">
+    <div id="groupsList" style="display: none;"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
